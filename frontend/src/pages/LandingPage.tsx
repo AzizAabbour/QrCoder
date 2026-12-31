@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import * as Accordion from '@radix-ui/react-accordion';
 import {
   ArrowRight,
@@ -18,6 +19,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
+import { InstallAppButton } from '../components/PWAInstallPrompt';
 import { useAuth } from '../context/AuthContext';
 
 const FORMATS = [
@@ -71,7 +73,8 @@ export function LandingPage() {
               FAQ
             </a>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <InstallAppButton className="sm:hidden" />
             {user ? (
               <Link
                 to="/dashboard"
@@ -104,7 +107,11 @@ export function LandingPage() {
       <section className="relative overflow-hidden bg-gradient-to-b from-[#FFF1F4]/70 via-white to-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+            >
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#FE2C55]/20 bg-[#FFF1F4] px-3.5 py-1.5 text-xs font-semibold text-[#FE2C55]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Instant File-to-QR Platform
@@ -147,9 +154,14 @@ export function LandingPage() {
                   PWA Ready
                 </span>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
+              className="relative"
+            >
               <div className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-card sm:p-8">
                 <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
                   <div className="flex items-center gap-3">
@@ -188,7 +200,7 @@ export function LandingPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
